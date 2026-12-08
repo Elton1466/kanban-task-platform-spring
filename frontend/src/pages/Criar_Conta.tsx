@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Loader2,
   ShieldCheck,
-  Sparkles,
   Users,
   Kanban,
   Moon,
@@ -107,16 +106,11 @@ export function Criar_Conta() {
         </div>
 
         <div className="auth-showcase-hero">
-          <span className="auth-showcase-badge">
-            <Sparkles size={14} />
-            Comece em segundos
-          </span>
           <h2 className="auth-showcase-title">
             Crie seu espaço de trabalho ágil e convide sua equipe.
           </h2>
           <p className="auth-showcase-subtitle">
-            Estruture seus projetos em quadros, blocos e checklists com autenticação protegida por
-            BCrypt e tokens JWT stateless.
+            Estruture seus projetos em quadros, blocos e checklists com autenticação protegida.
           </p>
 
           <div className="auth-mini-board" aria-hidden="true">

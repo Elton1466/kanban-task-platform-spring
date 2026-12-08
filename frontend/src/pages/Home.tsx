@@ -10,7 +10,6 @@ import {
   Trash2,
   Loader2,
   LayoutGrid,
-  Sparkles,
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/api';
 import { AppHeader } from '../components/AppHeader';
@@ -268,9 +267,6 @@ export function Home() {
       <main className="home-main">
         <section className="home-hero">
           <div>
-            <span className="home-eyebrow">
-              <Sparkles size={14} /> Workspace
-            </span>
             <h1 className="home-title">Olá, {firstName}</h1>
             <p className="home-subtitle">
               Gerencie seus quadros Kanban, acompanhe sprints e colabore com sua equipe.
@@ -447,9 +443,7 @@ export function Home() {
         </section>
       </main>
 
-      <footer className="home-footer">
-        CopyOn Kanban &middot; Spring Boot 3 + React 19 + JWT Security
-      </footer>
+      <footer className="home-footer">CopyOn Kanban</footer>
 
       {/* Modal: Criar Quadro */}
       <Modal

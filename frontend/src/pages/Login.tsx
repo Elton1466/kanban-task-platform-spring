@@ -9,7 +9,6 @@ import {
   AlertCircle,
   Loader2,
   ShieldCheck,
-  Sparkles,
   Users,
   Kanban,
   Moon,
@@ -82,16 +81,12 @@ export function Login() {
         </div>
 
         <div className="auth-showcase-hero">
-          <span className="auth-showcase-badge">
-            <Sparkles size={14} />
-            Spring Boot 3 + React 19
-          </span>
           <h2 className="auth-showcase-title">
             Organize sprints, blocos e entregas em um só fluxo.
           </h2>
           <p className="auth-showcase-subtitle">
-            Gerencie quadros colaborativos com segurança JWT, arraste tarefas entre colunas e
-            acompanhe o progresso da equipe em tempo real.
+            Gerencie quadros colaborativos, arraste tarefas entre colunas e acompanhe o progresso da
+            equipe em tempo real.
           </p>
 
           <div className="auth-mini-board" aria-hidden="true">
