@@ -1,455 +1,507 @@
-/* src/pages/KanbanBoard.css */
+/* ==========================================================================
+   Kanban Board — Modern Collaborative Workspace
+   ========================================================================== */
 
-.kanban-container {
-  display: flex;
-  flex-direction: column;
+.kb-board-page {
   height: 100vh;
-  background-color: #212529; /* Fundo Escuro padrão */
-  color: #e9ecef;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  overflow: hidden; /* Evita scroll na página inteira, apenas nas colunas */
-}
-
-/* --- Overlay para fechar dropdown --- */
-.overlay-click-closer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 5; /* Abaixo do header e menus, mas acima dos cards */
-}
-
-/* --- Header da Página --- */
-.board-header {
-  display: flex;
-  justify-content: space-between; 
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: rgba(33, 37, 41, 0.95);
-  border-bottom: 1px solid #495057;
-  height: 70px;
-  position: relative;
-  z-index: 30; /* Garante que o header fique acima do dropdowns */
-}
-
-/* Agrupa o título da página e o botão de ação */
-.page-header-title-group {
-    display: flex;
-    align-items: center;
-    gap: 10px; 
-    position: relative; 
-}
-
-.board-header h2 {
-  font-size: 1.25rem;
-  margin: 0;
-  font-weight: 600;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Botão de Ação da Página */
-.btn-action-page {
-    background: none;
-    border: none;
-    color: #adb5bd;
-    cursor: pointer;
-    padding: 8px; 
-    border-radius: 4px;
-    transition: color 0.2s, background-color 0.2s;
-    line-height: 1; 
-    font-size: 1.2rem;
-}
-
-.btn-action-page:hover {
-    color: #fff;
-    background-color: #343a40;
-}
-
-/* Placeholder para o ícone de pontos da página */
-.icon-dots-page::before { 
-    content: '•••'; 
-    font-size: 0.9rem; 
-    font-weight: bold;
-}
-
-/* Estilo para o botão de exclusão da página */
-.btn-delete-page {
-    color: #fa5252 !important; /* Cor vermelha para indicar risco */
-}
-.btn-delete-page:hover {
-    background-color: #fa5252 !important; 
-    color: #fff !important;
-}
-
-/* Ajuste do menu dropdown da página */
-.page-actions-dropdown {
-    position: relative;
-}
-.page-dropdown {
-    top: 35px; /* Ajuste para não ficar colado */
-    right: auto;
-    left: 0;
-    z-index: 40; /* Acima de tudo, inclusive do header */
-}
-
-/* --- Área das Colunas (Scroll Horizontal e Centralização) --- */
-.columns-wrapper {
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  height: calc(100vh - 70px); /* Altura total menos o header */
-  padding: 1.5rem;
-  align-items: flex-start; /* Colunas alinhadas no topo */
-  justify-content: center; 
-}
-
-/* Scrollbar personalizada */
-.columns-wrapper::-webkit-scrollbar {
-  height: 8px;
-}
-.columns-wrapper::-webkit-scrollbar-thumb {
-  background: #495057;
-  border-radius: 4px;
-}
-
-/* --- Coluna (Bloco) --- */
-.kanban-column {
-  min-width: 300px;
-  width: 300px;
-  background-color: #2b3035; /* Cinza escuro */
-  border: 1px solid #373b3e;
-  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  max-height: 100%; /* Respeita a altura do wrapper */
+  background:
+    radial-gradient(ellipse 90% 35% at 50% -15%, var(--accent-primary-soft), transparent),
+    var(--bg-canvas);
+  overflow: hidden;
 }
 
-.column-header {
-  padding: 1rem;
-  border-bottom: 1px solid #373b3e;
+/* Header Board Title Group */
+.kb-board-title-group {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background-color: #2b3035;
-  border-radius: 8px 8px 0 0;
+  gap: 0.45rem;
+  min-width: 0;
+  position: relative;
 }
 
-.column-header h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #e9ecef;
-  margin: 0;
+.kb-board-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* Secondary Sub-header: Progress + Search + Filter */
+.kb-board-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.kb-progress-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 220px;
+}
+
+.kb-progress-bar-track {
+  width: 140px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.kb-progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--status-done));
+  transition: width 0.3s ease;
+}
+
+.kb-progress-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.kb-progress-label strong {
+  color: var(--text-primary);
+}
+
+.kb-subbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kb-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kb-search-box-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  pointer-events: none;
+}
+
+.kb-search-box input {
+  width: 220px;
+  padding: 0.46rem 0.75rem 0.46rem 2.2rem;
+  font-size: 0.84rem;
+}
+
+.kb-filter-pills {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.kb-filter-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.34rem 0.72rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.kb-filter-pill:hover {
+  color: var(--text-primary);
+}
+
+.kb-filter-pill.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Main Columns Canvas */
+.kb-columns-canvas {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(310px, 1fr));
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: start;
+}
+
+/* Column Container */
+.kb-column {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kb-column.drag-over {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.kb-column-head {
+  padding: 0.95rem 1.05rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kb-column-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.kb-column-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.kb-column-title {
+  font-size: 0.9rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
 }
 
-.badge-count {
-  background-color: #495057;
-  color: #fff;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 12px;
+.kb-column-badge {
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
 }
 
-/* --- Lista de Tarefas (Scroll Vertical) --- */
-.task-list {
-  padding: 1rem;
+.kb-column-body {
+  padding: 0.85rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  flex-grow: 1; /* Ocupa o espaço restante */
+  gap: 0.9rem;
+  flex: 1;
 }
 
-.task-list::-webkit-scrollbar {
-  width: 6px;
-}
-.task-list::-webkit-scrollbar-thumb {
-  background: #495057;
-  border-radius: 3px;
-}
-
-/* --- Ações do Bloco (Header com Botões) --- */
-.block-header-with-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative; 
-    padding-bottom: 5px;
-    border-bottom: 1px dashed #373b3e; 
-    margin-bottom: 5px;
-    margin-top: 5px;
+/* Block Card */
+.kb-block {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease;
 }
 
-/* Estilo para o título do Bloco */
-.block-header-with-actions h4 {
-    font-size: 0.9rem;
-    color: #adb5bd;
-    margin: 0;
-    padding: 0;
-    border: none; 
-    flex-grow: 1;
-    cursor: default;
+.kb-block.drag-over-task {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
 }
 
-/* Botão de Ação do Bloco (três pontinhos) */
-.btn-action-block {
-    background: none;
-    border: none;
-    color: #adb5bd;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-    transition: color 0.2s, background-color 0.2s;
-    line-height: 1;
+.kb-block.dragging {
+  opacity: 0.5;
 }
 
-.btn-action-block:hover {
-    color: #fff;
-    background-color: #495057;
+.kb-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Container do Dropdown de Ações do Bloco */
-.block-actions-dropdown {
-    position: relative;
-    margin-right: -5px; 
+.kb-block-drag-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  cursor: grab;
+  flex: 1;
 }
 
-/* Estilo para o menu dropdown do bloco (posição) */
-.block-dropdown {
-    top: 100%;
-    right: 0;
-    left: auto; /* Garante que ele se ancore à direita do botão */
-    z-index: 35; 
+.kb-block-drag-title:active {
+  cursor: grabbing;
 }
 
-
-/* --- Botão Adicionar Bloco (Vazio) --- */
-.add-block-container {
-    padding: 1rem 0 0; 
+.kb-block-grip {
+  color: var(--text-muted);
+  display: flex;
+  flex-shrink: 0;
 }
 
-.btn-add-block {
-    width: 100%;
-    background-color: #2b3035; /* Cor do fundo da coluna */
-    border: 1px solid #454d55;
-    color: #adb5bd;
-    padding: 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.9rem;
+.kb-block-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.btn-add-block:hover {
-    background-color: #343a40;
-    color: #fff;
-    border-color: #0d6efd;
+.kb-block-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
-
-/* --- Estilos de Card de Tarefa e Dropdowns (Reusados/Ajustados) --- */
-
-/* Cartão da Tarefa */
-.kanban-card {
-  background-color: #343a40; 
-  border: 1px solid #454d55;
-  border-radius: 6px;
-  padding: 12px;
-  padding-right: 45px;
-  padding-top: 12px; 
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
-  position: relative; 
+.kb-menu-anchor {
+  position: relative;
 }
 
-.kanban-card:hover {
-  transform: translateY(-2px);
-  border-color: #0d6efd; 
+/* Task List & Cards */
+.kb-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-/* Garante que o conteúdo e as ações fiquem na mesma linha */
-.card-content {
+.kb-task-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0.6rem;
+  padding: 0.72rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
 }
 
-/* Garante que o texto da tarefa cresça */
-.card-content .card-text {
-    flex-grow: 1;
+.kb-task-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
-/* Container dos botões de ação (3 pontinhos e mover) */
-.card-actions {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    position: absolute; 
-    top: 8px;
-    right: 8px;
-    z-index: 100; 
+.kb-task-card:active {
+  cursor: grabbing;
 }
 
-/* Estilo Base dos Botões de Ação (Ícones) */
-.btn-action {
-    background: none;
-    border: none;
-    color: #adb5bd;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-    transition: color 0.2s, background-color 0.2s;
-    line-height: 1; 
+.kb-task-card.done {
+  opacity: 0.76;
 }
 
-.btn-action:hover {
-    color: #fff;
-    background-color: #495057;
+.kb-task-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #ffffff;
+  transition: all 0.16s ease;
+  padding: 0;
 }
 
-/* Estilo Placeholder para Ícones (simula Font Awesome) */
-.icon-dots::before { content: '•••'; font-size: 0.9rem; font-weight: bold; }
-.icon-chevron-down::before { content: '⌄'; font-size: 1rem; } 
-
-/* Gira o ícone do dropdown quando estiver aberto */
-.icon-chevron-down {
-    transition: transform 0.2s;
-    display: block; 
-}
-.icon-chevron-down.is-open {
-    transform: rotate(180deg);
+.kb-task-check:hover {
+  border-color: var(--accent-primary);
 }
 
-/* --- Dropdown (Menu Base) --- */
-.move-dropdown {
-    position: relative; 
+.kb-task-check.checked {
+  background: var(--status-done);
+  border-color: var(--status-done);
 }
 
-/* --- Dropdown (Menu Base) - CORRIGIDO --- */
-.dropdown-menu {
-    position: absolute;
-    /* Ponto de anexo: 100% da altura do elemento pai + 5px de margem */
-    top: 100%; 
-    right: 0; /* Ancorado à direita do botão de ação */
-    margin-top: 5px; 
-    
-    /* Z-INDEX CRÍTICO: Garante que o menu fique acima de todos os cards/colunas */
-    z-index: 1000; 
-    
-    min-width: 180px; 
-    background-color: #343a40; 
-    border: 1px solid #454d55;
-    border-radius: 6px;
-    
-    /* Padding interno do menu deve ser zero nas laterais */
-    padding: 5px 0; /* Ajuste o padding vertical (5px) */
-    
-    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
-    
-    display: flex;
-    flex-direction: column;
-    
-    /* Adicionado para garantir que todas as opções sejam exibidas, se houver muitas */
-    max-height: 400px; 
-    overflow-y: auto; 
-}
-
-/* Título 'Mover para:' (Melhorado para ser um header de seção) */
-.dropdown-menu h6 {
-    /* Padding lateral para que o texto comece alinhado aos botões */
-    margin: 5px 10px 5px 10px; 
-    padding: 0 0 4px 0;
-    color: #adb5bd;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    
-    /* Garante que o divisor de texto se estenda por toda a largura do conteúdo */
-    border-bottom: 1px solid #454d55;
-    padding-bottom: 4px;
-}
-
-/* Botões do Dropdown (Itens de Ação) */
-.btn-dropdown-item {
-    display: block; /* Garante que o botão ocupe toda a largura do menu */
-    width: 100%;
-    
-    background: none;
-    border: none;
-    text-align: left;
-    color: #e9ecef;
-    
-    /* Padding lateral (10px) e vertical (6px) para uma boa área de clique */
-    padding: 6px 10px; 
-    margin-top: 2px;
-    
-    border-radius: 0; /* Remove o border-radius para que o hover ocupe toda a largura */
-    cursor: pointer;
-    transition: background-color 0.1s, color 0.1s;
-    font-size: 0.85rem;
-}
-
-.btn-dropdown-item:hover {
-    background-color: #0d6efd; 
-    color: #fff;
-}
-
-/* Divisor Horizontal (Adicionar esta regra e usar a tag <hr> no JSX) */
-.dropdown-menu hr {
-    border: 0;
-    height: 1px;
-    background-color: #454d55; /* Cor cinza escuro para a linha divisória */
-    margin: 5px 0; /* Margem vertical para separação */
-}
-
-/* Checkbox customizado (simples) - Nenhuma alteração essencial, mantido */
-.card-content input[type="checkbox"] {
-    margin-top: 5px;
-    accent-color: #0d6efd;
-    cursor: pointer;
-    width: 16px;
-    height: 16px;
-}
-
-.card-text {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: #f8f9fa;
+.kb-task-text {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: var(--text-primary);
   word-break: break-word;
 }
 
-.card-text.concluida {
+.kb-task-text.done {
   text-decoration: line-through;
-  color: #6c757d;
+  color: var(--text-muted);
 }
 
-/* Botão Adicionar Tarefa */
-.add-task-container {
-  padding: 1rem 0 0; 
-  border-top: 1px solid #373b3e;
-  margin-top: 10px; 
+.kb-task-menu-btn {
+  width: 26px;
+  height: 26px;
+  opacity: 0.55;
+  flex-shrink: 0;
 }
 
-.btn-add-task {
+.kb-task-card:hover .kb-task-menu-btn,
+.kb-task-menu-btn.open {
+  opacity: 1;
+}
+
+.kb-empty-tasks {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.65rem 0.5rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* Inline Add Task / Block Forms */
+.kb-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kb-inline-form input {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.kb-inline-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kb-add-trigger {
   width: 100%;
-  background: none;
-  border: 1px dashed #6c757d;
-  color: #adb5bd;
-  padding: 8px;
-  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
-  font-size: 0.9rem;
+  transition: all 0.16s ease;
 }
 
-.btn-add-task:hover {
-  background-color: #343a40;
-  color: #fff;
-  border-color: #adb5bd;
+.kb-add-trigger:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.kb-column-footer {
+  padding: 0.75rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Loading & Error Centered States */
+.kb-board-centered {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.kb-board-centered p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 380px;
+}
+
+/* Share Modal Role Selector */
+.kb-role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.kb-role-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.kb-role-option.selected {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.kb-role-option strong {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.kb-role-option span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .kb-board-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .kb-columns-canvas {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .kb-column {
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .kb-board-subbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .kb-search-box input {
+    width: 100%;
+  }
+
+  .kb-columns-canvas {
+    padding: 1rem;
+  }
 }
