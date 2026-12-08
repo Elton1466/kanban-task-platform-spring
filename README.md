@@ -105,8 +105,9 @@ docker compose up --build
 cd backend
 ./mvnw test
 
-# 2. Start Backend API (requires MySQL configured via .env / env vars)
-./mvnw spring-boot:run
+# 2. Start Backend API (zero-setup local H2 database — no MySQL required)
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+# (Or run `./mvnw spring-boot:run` with MySQL configured via .env / env vars)
 
 # 3. Start Frontend SPA
 cd ../frontend
@@ -163,6 +164,12 @@ docker compose up --build
 - **Swagger UI:** `http://localhost:8080/swagger-ui/index.html`
 
 ```bash
+# Execução local sem MySQL (perfil dev com H2 embarcado)
+cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+
+# Frontend local (Vite)
+cd frontend && npm ci && npm run dev
+
 # Testes do Backend (H2 em memória)
 cd backend && ./mvnw test
 
