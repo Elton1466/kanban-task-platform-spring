@@ -15,14 +15,15 @@ import {
   Sun,
 } from 'lucide-react';
 import logo from '../assets/logo_copyon_fundo_transparente.png';
-import { API_BASE_URL } from '../config/api';
+import { IS_DEMO_MODE } from '../config/api';
+import { apiFetch, DEMO_USER_EMAIL, DEMO_USER_PASSWORD } from '../services/apiFetch';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import './Login.css';
 
 export function Login() {
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
+  const [email, setEmail] = useState(IS_DEMO_MODE ? DEMO_USER_EMAIL : '');
+  const [senha, setSenha] = useState(IS_DEMO_MODE ? DEMO_USER_PASSWORD : '');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -36,7 +37,7 @@ export function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      const response = await apiFetch('/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), senha }),
@@ -50,7 +51,10 @@ export function Login() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('email', email.trim());
 
-      showToast('Login realizado com sucesso!', 'success');
+      showToast(
+        IS_DEMO_MODE ? 'Modo Demo iniciado com quadros de exemplo!' : 'Login realizado com sucesso!',
+        'success'
+      );
       navigate('/home');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erro ao conectar com o servidor.');
@@ -144,7 +148,11 @@ export function Login() {
 
           <div className="auth-card-header">
             <h1>Bem-vindo de volta</h1>
-            <p>Acesse sua conta para gerenciar seus quadros Kanban.</p>
+            <p>
+              {IS_DEMO_MODE
+                ? 'Demonstração interativa: credenciais preenchidas — clique em Entrar para testar.'
+                : 'Acesse sua conta para gerenciar seus quadros Kanban.'}
+            </p>
           </div>
 
           <form className="auth-form" onSubmit={handleLogin}>

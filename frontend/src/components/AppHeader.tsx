@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { LogOut, Moon, Sun, ArrowLeft } from 'lucide-react';
 import logo from '../assets/logo_copyon_fundo_transparente.png';
+import { IS_DEMO_MODE } from '../config/api';
 import { useTheme } from '../context/ThemeContext';
 import './AppHeader.css';
 
@@ -67,6 +68,24 @@ export function AppHeader({
       {centerContent && <div className="app-header-center">{centerContent}</div>}
 
       <div className="app-header-right">
+        {IS_DEMO_MODE && (
+          <span
+            title="Modo de demonstração interativo usando localStorage (sem backend conectado)"
+            style={{
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
+              padding: '0.28rem 0.6rem',
+              borderRadius: '999px',
+              background: 'var(--status-doing-soft)',
+              color: 'var(--status-doing)',
+            }}
+          >
+            Demo
+          </span>
+        )}
+
         {rightActions}
 
         <button

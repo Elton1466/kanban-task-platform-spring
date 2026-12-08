@@ -17,7 +17,7 @@ import {
   Sun,
 } from 'lucide-react';
 import logo from '../assets/logo_copyon_fundo_transparente.png';
-import { API_BASE_URL } from '../config/api';
+import { apiFetch } from '../services/apiFetch';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import './Login.css';
@@ -53,7 +53,7 @@ export function Criar_Conta() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/usuario`, {
+      const response = await apiFetch('/usuario', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

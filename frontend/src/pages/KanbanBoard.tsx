@@ -14,7 +14,7 @@ import {
   AlertCircle,
   X,
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { apiFetch } from '../services/apiFetch';
 import { AppHeader } from '../components/AppHeader';
 import { Modal, ConfirmDialog } from '../components/Modal';
 import { useToast } from '../context/ToastContext';
@@ -149,7 +149,7 @@ export default function KanbanBoard() {
         if (!silent) setLoading(true);
         setErro(null);
 
-        const response = await fetch(`${API_BASE_URL}/pagina/${id}`, {
+        const response = await apiFetch(`/pagina/${id}`, {
           method: 'GET',
           headers: authHeaders(),
         });
@@ -220,7 +220,7 @@ export default function KanbanBoard() {
 
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/pagina/${id}`, {
+      const response = await apiFetch(`/pagina/${id}`, {
         method: 'PUT',
         headers: authHeaders(),
         body: JSON.stringify({ nome: trimmed }),
@@ -241,7 +241,7 @@ export default function KanbanBoard() {
     if (!pagina) return;
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/pagina/${id}`, {
+      const response = await apiFetch(`/pagina/${id}`, {
         method: 'DELETE',
         headers: authHeaders(false),
       });
@@ -261,7 +261,7 @@ export default function KanbanBoard() {
     if (!pagina || !shareEmail.trim()) return;
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/paginas/${pagina.idPagina}/usuarios`, {
+      const response = await apiFetch(`/paginas/${pagina.idPagina}/usuarios`, {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ email: shareEmail.trim(), papel: shareRole }),
@@ -292,7 +292,7 @@ export default function KanbanBoard() {
 
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/bloco`, {
+      const response = await apiFetch('/bloco', {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({
@@ -325,7 +325,7 @@ export default function KanbanBoard() {
 
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/bloco/${editingBlock.idBloco}`, {
+      const response = await apiFetch(`/bloco/${editingBlock.idBloco}`, {
         method: 'PUT',
         headers: authHeaders(),
         body: JSON.stringify({
@@ -350,7 +350,7 @@ export default function KanbanBoard() {
     if (!pagina || bloco.estado === novoEstado) return;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/bloco/${bloco.idBloco}`, {
+      const response = await apiFetch(`/bloco/${bloco.idBloco}`, {
         method: 'PUT',
         headers: authHeaders(),
         body: JSON.stringify({
@@ -373,7 +373,7 @@ export default function KanbanBoard() {
     if (!deletingBlock) return;
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/bloco/${deletingBlock.idBloco}`, {
+      const response = await apiFetch(`/bloco/${deletingBlock.idBloco}`, {
         method: 'DELETE',
         headers: authHeaders(false),
       });
@@ -398,7 +398,7 @@ export default function KanbanBoard() {
 
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/tarefa`, {
+      const response = await apiFetch('/tarefa', {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ texto: trimmed, estado: false, idBloco }),
@@ -420,7 +420,7 @@ export default function KanbanBoard() {
     idTarefa: number,
     payload: { texto: string; estado: boolean; idBloco: number }
   ) => {
-    const response = await fetch(`${API_BASE_URL}/tarefa/${idTarefa}`, {
+    const response = await apiFetch(`/tarefa/${idTarefa}`, {
       method: 'PUT',
       headers: authHeaders(),
       body: JSON.stringify(payload),
@@ -489,7 +489,7 @@ export default function KanbanBoard() {
     if (!deletingTask) return;
     setBusy(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/tarefa/${deletingTask.idTarefa}`, {
+      const response = await apiFetch(`/tarefa/${deletingTask.idTarefa}`, {
         method: 'DELETE',
         headers: authHeaders(false),
       });

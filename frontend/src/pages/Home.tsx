@@ -11,7 +11,7 @@ import {
   Loader2,
   LayoutGrid,
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { apiFetch } from '../services/apiFetch';
 import { AppHeader } from '../components/AppHeader';
 import { Modal, ConfirmDialog } from '../components/Modal';
 import { useToast } from '../context/ToastContext';
@@ -82,8 +82,8 @@ export function Home() {
         return;
       }
 
-      const response = await fetch(
-        `${API_BASE_URL}/usuario/email/${encodeURIComponent(email)}`,
+      const response = await apiFetch(
+        `/usuario/email/${encodeURIComponent(email)}`,
         { headers: authHeaders() }
       );
 
@@ -137,7 +137,7 @@ export function Home() {
 
     setSubmitting(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/pagina`, {
+      const response = await apiFetch('/pagina', {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ nome: trimmed }),
@@ -148,7 +148,7 @@ export function Home() {
       const created = await response.json();
       const newPageId: number = created.idPagina;
 
-      await fetch(`${API_BASE_URL}/paginas/${newPageId}/usuarios`, {
+      await apiFetch(`/paginas/${newPageId}/usuarios`, {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ email: userData.email, papel: 'adm' }),
@@ -162,7 +162,7 @@ export function Home() {
         ];
         await Promise.all(
           starterBlocks.map((block) =>
-            fetch(`${API_BASE_URL}/bloco`, {
+            apiFetch('/bloco', {
               method: 'POST',
               headers: authHeaders(),
               body: JSON.stringify({ ...block, idPagina: newPageId }),
@@ -205,7 +205,7 @@ export function Home() {
 
     setSubmitting(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/pagina/${editingBoard.id}`, {
+      const response = await apiFetch(`/pagina/${editingBoard.id}`, {
         method: 'PUT',
         headers: authHeaders(),
         body: JSON.stringify({ nome: trimmed }),
@@ -237,7 +237,7 @@ export function Home() {
     setSubmitting(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${API_BASE_URL}/pagina/${deletingBoard.id}`, {
+      const response = await apiFetch(`/pagina/${deletingBoard.id}`, {
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });

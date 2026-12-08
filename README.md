@@ -115,6 +115,11 @@ npm ci
 npm run dev
 ```
 
+#### Deploying to Vercel
+Import this repository directly into Vercel (uses the root [`vercel.json`](vercel.json) to build `frontend/` automatically — no Root Directory override required):
+- **Interactive Demo Mode (zero-config):** If `VITE_API_BASE_URL` is not set on Vercel, the frontend automatically boots with a pre-seeded `localStorage` demo workspace (`demo@copyon.app` / `demo123`) so visitors can test authentication, boards, blocks, tasks, filters, and drag-and-drop immediately.
+- **Full-Stack Production Mode:** Deploy `backend/` (Java 17 Spring Boot `Dockerfile`) to Render/Railway and set `VITE_API_BASE_URL=https://<your-backend>/api` in Vercel Environment Variables.
+
 ### Academic Context & Contributors
 
 Developed for **Programming Languages 2** (*Linguagem de Programação 2 — LGP2*) in the B.Sc. in Information Systems program at **IFSP — Campus São Paulo**, in collaboration with:
