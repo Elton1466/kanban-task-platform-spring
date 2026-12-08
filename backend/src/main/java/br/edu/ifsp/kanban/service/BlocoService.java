@@ -7,10 +7,11 @@ import br.edu.ifsp.kanban.model.entity.Pagina;
 import br.edu.ifsp.kanban.repository.BlocoRepository;
 import br.edu.ifsp.kanban.repository.TarefaRepository;
 import br.edu.ifsp.kanban.utils.Validator;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class BlocoService {
 
     private final BlocoRepository repository;

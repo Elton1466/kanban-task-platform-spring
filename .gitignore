@@ -5,6 +5,7 @@
 
 # Java / Maven
 backend/target/
+backend/data/
 *.jar
 *.war
 *.class

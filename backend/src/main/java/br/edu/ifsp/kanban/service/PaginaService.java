@@ -8,10 +8,11 @@ import br.edu.ifsp.kanban.repository.PaginaUsuarioRepository; // NOVO: Import ne
 import br.edu.ifsp.kanban.repository.BlocoRepository; // ASSUMIDO: Novo import
 import br.edu.ifsp.kanban.repository.TarefaRepository; // ASSUMIDO: Novo import
 import br.edu.ifsp.kanban.utils.Validator;
-import jakarta.transaction.Transactional; // NOVO: Import necessário
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class PaginaService {
 
     private final PaginaRepository repository;

@@ -13,8 +13,10 @@ import br.edu.ifsp.kanban.repository.UsuarioRepository;
 import br.edu.ifsp.kanban.controller.dto.factoryDto.PaginaUsuarioDtoFactory;
 import br.edu.ifsp.kanban.utils.Validator;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class PaginaUsuarioService {
 
     private final PaginaUsuarioRepository paginaUsuarioRepository;
